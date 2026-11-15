@@ -1,5 +1,6 @@
 ---
 import BaseLayout from './BaseLayout.astro';
+import ArticleTocLinks from '../components/ArticleTocLinks.astro';
 import type { MarkdownHeading } from 'astro';
 import type { Writing } from '../lib/content';
 import { formatDate, readingTime } from '../lib/content';
@@ -44,6 +45,14 @@ const toc = headings.filter(
     )}
   </div>
   <div class="article-layout">
+    {toc.length > 0 && (
+      <details class="toc-mobile">
+        <summary>文章目录</summary>
+        <nav aria-label="文章目录">
+          <ArticleTocLinks headings={toc} />
+        </nav>
+      </details>
+    )}
     <article class="prose">
       {entry.data.demo && (
         <aside class="callout demo-callout">
@@ -63,13 +72,7 @@ const toc = headings.filter(
       <aside class="toc">
         <nav aria-label="文章目录">
           <p class="mono">ON THIS PAGE</p>
-          <ul>
-            {toc.map((heading) => (
-              <li class:list={{ 'toc-sub': heading.depth === 3 }}>
-                <a href={`#${heading.slug}`}>{heading.text}</a>
-              </li>
-            ))}
-          </ul>
+          <ArticleTocLinks headings={toc} />
           <a href="#main" class="text-link back-top">
             回到顶部 ↑
           </a>

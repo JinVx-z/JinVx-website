@@ -46,7 +46,6 @@ const { Content } = await render(entry);
     </div>
   </div>
   <div class="project-detail">
-    {entry.data.visual === 'agent' && <AgentVisual />}
     <article class="prose">
       {entry.data.demo && (
         <aside class="callout">
@@ -58,5 +57,6 @@ const { Content } = await render(entry);
       )}
       <Content />
     </article>
+    {entry.data.visual === 'agent' && <AgentVisual />}
   </div>
 </BaseLayout>

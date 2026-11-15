@@ -1212,6 +1212,35 @@ body:has(.home-intro) {
 .demo-callout {
   margin-top: 0;
 }
+.toc-mobile {
+  display: none;
+  padding: 0 14px;
+  border: 1px solid var(--reading-line);
+  border-radius: 10px;
+  background: var(--reading-surface);
+  color: var(--text);
+  font-size: 14px;
+}
+.toc-mobile summary {
+  padding: 10px 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+.toc-mobile nav {
+  padding-bottom: 10px;
+}
+.toc-mobile a {
+  display: block;
+  padding: 6px 0;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.toc-mobile a:hover {
+  color: var(--accent);
+}
+.toc-mobile .toc-sub {
+  font-size: inherit;
+}
 .toc nav {
   position: sticky;
   top: 102px;
@@ -1270,7 +1299,22 @@ body:has(.home-intro) {
   padding-bottom: 65px;
 }
 .project-detail > .agent-visual {
-  margin: 0 0 35px;
+  margin-top: 28px;
+}
+.project-screenshot {
+  margin: 24px 0 32px;
+}
+.project-screenshot img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.project-screenshot figcaption {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
 }
 .project-detail .agent-stage {
   height: 310px;
@@ -1503,6 +1547,10 @@ body:has(.home-intro) {
   }
   .toc {
     display: none;
+  }
+  .toc-mobile {
+    display: block;
+    margin-bottom: 22px;
   }
   .article-header h1 {
     font-size: 29px;
