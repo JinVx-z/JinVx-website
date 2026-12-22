@@ -18,12 +18,11 @@ const { entry, collection } = Astro.props;
     <time datetime={entry.data.date.toISOString()}>
       {formatDate(entry.data.date)}
     </time>
-    <span>{readingTime(entry.body)} min read</span>
+    <span>{readingTime(entry.body)} 分钟阅读</span>
   </div>
   <div class="post-copy">
     <div class="flex items-center gap-2 flex-wrap">
       <h3>{entry.data.title}</h3>
-      {entry.data.demo && <span class="demo-badge">演示</span>}
     </div>
     <p>{entry.data.description}</p>
     <div class="post-tags">

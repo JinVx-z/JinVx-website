@@ -48,16 +48,9 @@ const featured =
             <p>{site.intro}</p>
             {featured && (
               <p class="project-note">
-                目前关注{' '}
+                最近在做{' '}
                 <a href={`/projects/${featured.id}/`}>{featured.data.title}</a>
-                ：{featured.data.description}
-                {featured.data.demo && <span class="demo-badge">演示介绍</span>}
-              </p>
-            )}
-            {site.demoProfile && (
-              <p class="home-demo-note">
-                个人介绍及标有「演示」的内容为可替换示例。
-                <a href="/about/#profile">了解更多 ↗</a>
+                。我想知道，隔一周再问它“上次为什么这么改”，它还能不能找到当时的讨论。
               </p>
             )}
           </div>
@@ -79,10 +72,7 @@ const featured =
                 >
                   {formatDate(entry.data.date)}
                 </time>
-                <span class="entry-title">
-                  {entry.data.title}
-                  {entry.data.demo && <span class="demo-badge">演示</span>}
-                </span>
+                <span class="entry-title">{entry.data.title}</span>
                 <span class="entry-arrow" aria-hidden="true">
                   ›
                 </span>
@@ -107,10 +97,7 @@ const featured =
             {notes.slice(0, 4).map((entry) => (
               <a class="home-entry" href={`/notes/${entry.id}/`}>
                 <span class="entry-meta">{entry.data.kind}</span>
-                <span class="entry-title">
-                  {entry.data.title}
-                  {entry.data.demo && <span class="demo-badge">演示</span>}
-                </span>
+                <span class="entry-title">{entry.data.title}</span>
                 <span class="entry-arrow" aria-hidden="true">
                   ›
                 </span>

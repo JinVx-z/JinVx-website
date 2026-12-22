@@ -2,7 +2,6 @@
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getProjects } from '../../lib/content';
-import AgentVisual from '../../components/AgentVisual.astro';
 export async function getStaticPaths() {
   return (await getProjects()).map((entry) => ({
     params: { id: entry.id },
@@ -23,7 +22,6 @@ const { Content } = await render(entry);
         <span class="status-dot"></span>
         {entry.data.status}
       </span>
-      {entry.data.demo && <span class="demo-badge">演示项目介绍</span>}
     </div>
     <h1>{entry.data.title}</h1>
     <p>{entry.data.description}</p>
@@ -47,16 +45,7 @@ const { Content } = await render(entry);
   </div>
   <div class="project-detail">
     <article class="prose">
-      {entry.data.demo && (
-        <aside class="callout">
-          <strong>演示项目介绍</strong>
-          <p>
-            以下文字用于展示项目页面，并非对已实现功能或实际进度的声明。请按项目现状替换。
-          </p>
-        </aside>
-      )}
       <Content />
     </article>
-    {entry.data.visual === 'agent' && <AgentVisual />}
   </div>
 </BaseLayout>

@@ -7,15 +7,14 @@ export const site = {
   language: 'zh-CN',
   author: 'JinVx',
   avatar: '/avatar.png', // 当前为 GitHub 公开头像，可替换 public/avatar.png
-  role: 'Developer · Agent Explorer',
+  role: 'Web 开发与 AI 应用',
   intro:
-    '正在探索 AI Agent 与 Web 开发，边做项目边记录。平时喜欢足球、音乐和阅读，也想在这里留下一些学习与生活中的想法。',
-  tagline: '保持好奇，持续构建。',
+    '我在学 Web 开发，也在试着用 AI 做些自己每天都能用上的工具。这里记录做项目时遇到的问题和想法。',
+  tagline: '开发记录与学习笔记',
   github: 'https://github.com/JinVx-z',
   wechat: 'zjwlyf-',
   qq: '2902480395',
   location: '', // 可选公开所在地
-  demoProfile: false,
   navigation: [
     { label: 'Home', href: '/' },
     { label: 'Projects', href: '/projects/' },

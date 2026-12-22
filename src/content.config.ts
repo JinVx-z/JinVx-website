@@ -9,7 +9,6 @@ const writingSchema = z.object({
   updated: z.coerce.date().optional(),
   tags: z.array(z.string()).default([]),
   draft: z.boolean().default(false),
-  demo: z.boolean().default(false),
 });
 
 const blog = defineCollection({
@@ -33,7 +32,6 @@ const projects = defineCollection({
     featured: z.boolean().default(false),
     visual: z.enum(['agent', 'site']).default('site'),
     draft: z.boolean().default(false),
-    demo: z.boolean().default(false),
     repository: z.url({ protocol: /^https?$/ }).optional(),
     website: z.url({ protocol: /^https?$/ }).optional(),
   }),

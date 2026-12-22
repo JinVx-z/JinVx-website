@@ -4,7 +4,6 @@ description: '有关我的PA记忆系统的思考。'
 date: 2026-10-10
 tags: ['Personal Agent', '开发']
 draft: false
-demo: false
 ---
 
 ## 从文档到可信状态：我对 Agent 长期记忆的一次设计思考

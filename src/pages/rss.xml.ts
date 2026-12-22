@@ -11,7 +11,7 @@ export async function GET() {
     description: site.description,
     site: site.url,
     items: entries.map((entry) => ({
-      title: `${entry.data.demo ? '[演示] ' : ''}${entry.data.title}`,
+      title: entry.data.title,
       description: entry.data.description,
       pubDate: entry.data.date,
       link: `/${entry.collection}/${entry.id}/`,

@@ -5,26 +5,20 @@ import { getWriting } from '../lib/content';
 interface Props {
   collection: 'blog' | 'notes';
   title: string;
-  subtitle: string;
   description: string;
 }
-const { collection, title, subtitle, description } = Astro.props;
+const { collection, title, description } = Astro.props;
 const entries = await getWriting(collection);
 const tags = [...new Set(entries.flatMap((entry) => entry.data.tags))];
 ---
 
 <BaseLayout title={title} description={description}>
   <section class="page-heading">
-    <p class="eyebrow">{subtitle}</p>
     <h1>
       {title}
       <span class="accent">.</span>
     </h1>
     <p>{description}</p>
-    <span class="page-count mono">
-      {String(entries.length).padStart(2, '0')}{' '}
-      {collection === 'blog' ? 'ARTICLES' : 'NOTES'} / 持续更新
-    </span>
   </section>
   <div class="writing-toolbar">
     <div class="filter-buttons" role="group" aria-label="按标签筛选">

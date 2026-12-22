@@ -31,7 +31,6 @@ const toc = headings.filter(
       </time>
       <span>·</span>
       <span>{readingTime(entry.body)} 分钟阅读</span>
-      {entry.data.demo && <span class="demo-badge">演示内容</span>}
     </div>
     <h1>{entry.data.title}</h1>
     <p>{entry.data.description}</p>
@@ -54,12 +53,6 @@ const toc = headings.filter(
       </details>
     )}
     <article class="prose">
-      {entry.data.demo && (
-        <aside class="callout demo-callout">
-          <strong>这是一篇演示内容</strong>
-          <p>用于展示排版与内容组织，请在发布个人网站前替换为自己的文字。</p>
-        </aside>
-      )}
       <slot />
       <div class="article-end">
         <p>谢谢你读到这里。</p>

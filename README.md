@@ -29,11 +29,11 @@ npm run astro -- dev stop
 
 ## 先替换这些信息
 
-编辑 `src/config/site.ts`，统一设置姓名、头像路径、网站 URL、描述、自我介绍、定位、导航、GitHub、公开邮箱与可选所在地。GitHub 已配置为 `JinVx-z`，当前头像来自该账号的公开头像，替换 `public/avatar.png` 即可更新。空的联系方式不会生成假链接。还要替换 `src/pages/about.astro` 中的兴趣方向与个人正文，再将 `demoProfile` 改为 `false`。
+编辑 `src/config/site.ts`，统一设置姓名、头像路径、网站 URL、描述、自我介绍、定位、导航、GitHub、公开联系方式与可选所在地。GitHub 已配置为 `JinVx-z`，当前头像来自该账号的公开头像，替换 `public/avatar.png` 即可更新。空的联系方式不会生成假链接。还要替换 `src/pages/about.astro` 中的兴趣方向与个人正文。
 
-默认 URL 为 `https://example.com`，此时页面保持 `noindex`，避免演示版本被搜索引擎收录。发布前改为实际 Vercel 地址或自有域名，并重新构建。`public/` 存放公开静态资源，favicon 与默认分享图也可以按个人品牌替换。
+正式地址为 https://www.jinvx.top。`public/` 存放公开静态资源，favicon 与默认分享图也可以按个人品牌替换。
 
-所有初始文章、笔记和项目介绍均标为 **演示内容**，没有虚构履历、成果或 GitHub 仓库。请替换正文和元数据后，再将各文件的 `demo` 改为 `false`。Personal Agent 页面当前描述的是演示规划，不代表已实现的能力。
+未公开的内容请设置 `draft: true`。项目展示使用实际页面截图，PA 截图只使用合成数据。
 
 ## 更新内容
 
@@ -49,13 +49,12 @@ date: 2026-10-10
 updated: 2026-10-10 # 可选
 tags: ['Astro', '开发']
 draft: true
-demo: false
 ---
 ```
 
 笔记可以额外设置 `kind: 学习笔记`，可选值为 `学习笔记`、`日常思考`、`开发手记`。`draft: true` 不生成公开页面，也不进入列表与 RSS；准备发布时改为 `false`。日期使用 `YYYY-MM-DD`。
 
-项目的必填字段为 `title`、`description`、`status`。`status` 可选 `探索中`、`开发中`、`已上线`、`已归档`；`order` 越小越靠前，`featured: true` 用于重点展示。`visual: agent` 使用 Agent 概念插图，默认 `visual: site` 使用网站插图，它与重点展示互相独立。还可设置 `tags`、`draft`、`demo`，以及真实的 `repository` / `website` 完整 URL。不需要的外链字段直接省略。
+项目的必填字段为 `title`、`description`、`status`。`status` 可选 `探索中`、`开发中`、`已上线`、`已归档`；`order` 越小越靠前，`featured: true` 用于重点展示。`visual: agent` 使用 PA 工作台截图，默认 `visual: site` 使用本站首页截图，它与重点展示互相独立。还可设置 `tags`、`draft`，以及真实的 `repository` / `website` 完整 URL。不需要的外链字段直接省略。
 
 编辑后运行 `npm run verify`，再浏览文章、项目和手机尺寸布局。内容字段的完整约束位于 `src/content.config.ts`。
 

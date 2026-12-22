@@ -4,7 +4,6 @@ description: '给 Personal Agent 建立第一批评测后，我开始把注意�
 date: 2026-10-23
 tags: ['Personal Agent', 'Eval', 'AI 协作', '开发记录']
 draft: false
-demo: false
 ---
 
 最近，我给自己的 Personal Agent（后面简称 PA）建立了一套很小的 Eval 集。
